@@ -1,0 +1,63 @@
+#:kivy 1.11.1
+
+<PongBall>:
+    size: 50, 50
+    canvas:
+        Color:
+            rgba: 1, 1, 1, 1  # branco
+        Ellipse:
+            pos: self.pos
+            size: self.size
+
+<PongPaddle>:
+    size: 25, 200
+
+<PongGame>:
+    ball: pong_ball
+    player1: player_left
+    player2: player_right
+
+    canvas:
+        Color:
+            rgba: 0.8, 0.8, 0.8, 1  # cinza claro
+        Rectangle:
+            pos: self.center_x - 5, 0
+            size: 10, self.height
+
+    Label:
+        font_size: 70
+        center_x: root.width / 4
+        top: root.top - 50
+        text: str(root.player1.score)
+
+    Label:
+        font_size: 70
+        center_x: root.width * 3 / 4
+        top: root.top - 50
+        text: str(root.player2.score)
+
+    PongBall:
+        id: pong_ball
+        center: self.center
+
+    PongPaddle:
+        id: player_left
+        x: root.x
+        center_y: root.center_y
+        canvas:
+            Color:
+                rgba: 0.2, 0.6, 1, 1  # azul
+            Rectangle:
+                pos: self.pos
+                size: self.size
+
+    PongPaddle:
+        id: player_right
+        x: root.width - self.width
+        center_y: root.center_y
+        canvas:
+            Color:
+                rgba: 1, 0.3, 0.3, 1  # vermelho
+            Rectangle:
+                pos: self.pos
+                size: self.size
